@@ -1,115 +1,115 @@
+function startGame() {
+	var level = document.getElementById('level').value
 
-var altura = 0
-var largura = 0
-var vidas = 1
-var tempo = 15
-
-var criaMosquitoTempo = 1500
-
-var nivel = window.location.search
-nivel = nivel.replace('?', '')
-
-if(nivel === 'normal') {
-	//1500
-	criaMosquitoTempo = 1500
-} else if(nivel === 'dificil') {
-	//1000
-	criaMosquitoTempo = 1000
-} else if (nivel === 'chucknorris') {
-	//750
-	criaMosquitoTempo = 750
-}
-
-function ajustaTamanhoPalcoJogo() {
-	altura = window.innerHeight
-	largura = window.innerWidth
-
-	console.log(largura, altura)
-}
-
-ajustaTamanhoPalcoJogo()
-
-var cronometro = setInterval(function() {
-
-	tempo -= 1
-
-	if(tempo < 0) {
-		clearInterval(cronometro)
-		clearInterval(criaMosca)
-		window.location.href = '../html/vitoria.html'
-	} else {
-		document.getElementById('cronometro').innerHTML = tempo
+	if (level === '') {
+		alert('Selecione uma dificuldade para iniciar o jogo')
+		return false
 	}
-	
+
+	window.location.href = "html/app.html?" + level
+
+}
+
+var height = 0
+var width = 0
+var healthpoints = 1
+var time = 15
+
+var createTargetTime = 1500
+
+var level = window.location.search
+level = level.replace('?', '')
+
+if (level === 'easy') {
+
+	createTargetTime = 1750
+} else if (level === 'normal') {
+
+	createTargetTime = 1250
+} else if (level === 'hard') {
+
+	createTargetTime = 800
+}
+
+function resizeGameStage() {
+	height = window.innerHeight
+	width = window.innerWidth
+
+	console.log(width, height)
+}
+
+resizeGameStage()
+
+var stopwatch = setInterval(function () {
+
+	time -= 1
+
+	if (time < 0) {
+		clearInterval(stopwatch)
+		clearInterval(createTarget)
+		window.location.href = '../html/end.html?victory'
+	} else {
+		document.getElementById('stopwatch').innerHTML = time
+	}
+
 }, 1000)
 
 
-function posicaoRandomica() {
+function randomPosition() {
 
+	if (document.getElementById('target')) {
+		document.getElementById('target').remove()
 
-	//remover o mosquito anterior (caso exista)
-	if(document.getElementById('mosquito')) {
-		document.getElementById('mosquito').remove()
-
-		//console.log('elemento selecionado foi: v' + vidas)
-		if(vidas > 3) {
-
-			window.location.href = '../html/derrota.html'
+		if (healthpoints > 3) {
+			window.location.href = '../html/end.html?defeat'
 		} else {
-			document.getElementById('v' + vidas).src = "../img/coracao_vazio.png"
+			document.getElementById('hp' + healthpoints).src = "../img/empty_heart.png"
 
-			vidas++
+			healthpoints++
 		}
 	}
 
-	var posicaoX = Math.floor(Math.random() * largura) - 90
-	var posicaoY = Math.floor(Math.random() * altura) - 90
+	var positionX = Math.floor(Math.random() * width) - 90
+	var positionY = Math.floor(Math.random() * height) - 90
 
-	posicaoX = posicaoX < 0 ? 0 : posicaoX
-	posicaoY = posicaoY < 0 ? 0 : posicaoY
+	positionX = positionX < 0 ? 0 : positionX
+	positionY = positionY < 0 ? 0 : positionY
 
-	console.log(posicaoX, posicaoY)
+	var target = document.createElement('img')
+	target.src = '../img/target.png'
 
-	//criar o elemento html
-	var mosquito = document.createElement('img')
-	mosquito.src = '../img/target.png'
-	mosquito.className = tamanhoAleatorio() + ' ' + ladoAleatorio()
-	mosquito.style.left = posicaoX + 'px'
-	mosquito.style.top = posicaoY + 'px'
-	mosquito.style.position = 'absolute'
-	mosquito.id = 'mosquito'
-	mosquito.onclick = function() {
+	var size = randomSize()
+	target.style.height = size + 'px'
+	target.style.width = size + 'px'
+
+	target.className = randomSide()
+	target.style.left = positionX + 'px'
+	target.style.top = positionY + 'px'
+	target.style.position = 'absolute'
+	target.id = 'target'
+	target.onclick = function () {
 		this.remove()
 	}
 
-	document.body.appendChild(mosquito)
-
+	document.body.appendChild(target)
 }
 
-function tamanhoAleatorio() {
-	var classe = Math.floor(Math.random() * 3)
-	
-	switch(classe) {
-		case 0:
-			return 'mosquito1'
-		
-		case 1:
-			return 'mosquito2'
+function randomSize() {
+	var min = 50
+	var max = 90
 
-		case 2:
-			return 'mosquito3'
-	}
+	return Math.floor(Math.random() * (max - min + 1)) + min
 }
 
-function ladoAleatorio() {
+function randomSide() {
 	var classe = Math.floor(Math.random() * 2)
-	
-	switch(classe) {
+
+	switch (classe) {
 		case 0:
-			return 'ladoA'
-		
+			return 'sideA'
+
 		case 1:
-			return 'ladoB'
+			return 'sideB'
 
 	}
 }

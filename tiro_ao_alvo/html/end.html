@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title></title>
+	<meta charset="UTF-8" />
+
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+		integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+	<link rel="stylesheet" href="../css/style.css" />
+
+	<link rel="shortcut icon" type="image/jpg" href="../img/favicon.png">
+
+</head>
+
+<body>
+
+	<div class="container">
+		<div class="row">
+			<div class="col">
+				<div class="d-flex justify-content-center">
+					<img id="result-img" src="" alt="Resultado" />
+				</div>
+			</div>
+		</div>
+
+
+		<div class="row">
+			<div class="col">
+				<div class="d-flex justify-content-center">
+					<button type="button" class="button" onclick="window.location.href = '../index.html' ">Voltar ao
+						Menu</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		var result = window.location.search.replace('?', '')
+
+		var imgResult = document.getElementById('result-img')
+
+		if (result === 'victory') {
+			imgResult.src = '../img/victory_emoji.png'
+		} else {
+			imgResult.src = '../img/sad_emoji.png'
+		}
+	</script>
+</body>
+
+</html>

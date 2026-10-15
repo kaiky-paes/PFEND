@@ -11,18 +11,8 @@
 
     <link rel="shortcut icon" type="image/jpg" href="img/favicon.png">
 
-    <script>
-        function iniciarJogo() {
-            var nivel = document.getElementById('nivel').value
+    <script src="js/script.js">
 
-            if (nivel === '') {
-                alert('Selecione um nível para iniciar o jogo')
-                return false
-            }
-
-            window.location.href = "html/app.html?" + nivel
-
-        }
     </script>
 </head>
 
@@ -32,7 +22,7 @@
         <div class="row">
             <div class="col">
                 <div class="d-flex justify-content-center">
-                    <img src="img/game.png" />
+                    <img id="logo" src="img/logo.png" />
                 </div>
             </div>
         </div>
@@ -41,11 +31,11 @@
             <div class="col">
                 <div class="d-flex justify-content-center">
                     <div class="mb-2">
-                        <select class="form-control" id="nivel">
-                            <option value="">-- Selecione o nível --</option>
+                        <select class="form-control" id="level">
+                            <option value="">Selecione a Dificuldade</option>
+                            <option value="easy">Fácil</option>
                             <option value="normal">Normal</option>
-                            <option value="dificil">Difícil</option>
-                            <option value="chucknorris">Chuck Norris</option>
+                            <option value="hard">Difícil</option>
                         </select>
                     </div>
                 </div>
@@ -56,7 +46,7 @@
         <div class="row">
             <div class="col">
                 <div class="d-flex justify-content-center">
-                    <button type="button" class="btn btn-danger btn-lg" onclick="iniciarJogo()">Iniciar Jogo</button>
+                    <button type="button" class="button" onclick="startGame()">JOGAR</button>
                 </div>
             </div>
         </div>
