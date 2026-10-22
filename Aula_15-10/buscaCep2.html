@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca CEP</title>
+</head>
+
+<body>
+    <h1>Busca CEP</h1>
+    <select name="" id="estado">
+        <option value="#">Selecione o Estado</option>
+        <option value="SP">São Paulo</option>
+        <option value="RJ">Rio de Janeiro</option>
+    </select>
+    <input type="text" id="cidade" placeholder="Cidade">
+    <input type="text" id="logradouro" placeholder="Logradouro">
+    <button onclick="buscar()">Buscar</button>
+    <div id="lista"></div>
+
+    <script>
+        async function buscar() {
+            const estado = document.getElementById("estado").value
+            const cidade = document.getElementById("cidade").value
+            const logradouro = document.getElementById("log").value
+            const url = 'https://viacep.com.br/ws/' + estado + '/' + cidade + '/' + logradouro + '/json/';
+            const resposta = await fetch(url);
+            const dados = await resposta.json();
+            console.log(dados)
+
+
+            dados.forEach((dado, indice) => {
+                document.getElementById("lista").innerHTML += "<h3>" + dado.cep + " bairro: " + dado.bairro + "</h3>"
+            });
+        }
+    </script>
+</body>
+
+</html>

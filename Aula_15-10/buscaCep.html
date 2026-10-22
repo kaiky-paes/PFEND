@@ -1,13 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Aula Prática - Consumo de API com Botão</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 8px;
+            width: 250px;
+        }
+
+        button {
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
 </head>
+
 <body>
-    <div></div>
-    <div></div>
-    <div></div>
+    <h2>Busca de Endereço via CEP</h2>
+    <div class="form-group">
+        <label for="cep">CEP (somente números):</label>
+        <input type="text" id="cep" placeholder="Ex: 01001000" maxlength="8">
+        <!-- Botão com id para capturar o clique -->
+        <button id="btnBuscar" onclick="buscar()">Buscar CEP</button>
+    </div>
+    <div class="form-group">
+        <label for="logradouro">Rua:</label>
+        <input type="text" id="logradouro" readonly>
+    </div>
+    <div class="form-group">
+        <label for="bairro">Bairro:</label>
+        <input type="text" id="bairro" readonly>
+    </div>
+    <div class="form-group">
+        <label for="cidade">Cidade:</label>
+        <input type="text" id="cidade" readonly>
+    </div>
+    <div class="form-group">
+        <label for="uf">Estado (UF):</label>
+        <input type="text" id="uf" readonly>
+    </div>
+    <script src="api.js"></script>
 </body>
+
 </html>
