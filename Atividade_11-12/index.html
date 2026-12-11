@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Despesa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Registro de Despesa</h1>
+            <div class="field">
+                <select id="year">
+                    <option>Ano</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                </select>
+                <select id="mouth">
+                    <option>Mês</option>
+                    <option value="01">Janeiro</option>
+                    <option value="02">Fevereiro</option>
+                    <option value="03">Março</option>
+                    <option value="04">Abril</option>
+                    <option value="05">Maio</option>
+                    <option value="06">Junho</option>
+                    <option value="07">Julho</option>
+                    <option value="08">Agosto</option>
+                    <option value="09">Setembro</option>
+                    <option value="10">Outubro</option>
+                    <option value="11">Novembro</option>
+                    <option value="12">Dezembro</option>
+                </select>
+                <input id="day" type="number" min="1" max="31" placeholder="Dia">
+            </div>
+
+            <hr>
+
+            <div class="field">
+                <input id="description" size="100px" placeholder="Descrição">
+                <input id="value" placeholder="Valor">
+                <select>
+                    <option>Tipo</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                </select>
+                <input id="button-submit" type="button" value="Cadastrar">
+            </div>
+
+            <h2>Despesas Cadastradas</h2>
+            <ul id="expenses-list"></ul>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

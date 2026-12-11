@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    height: 15vh;
+    background-color: #0000FF;
+}
+
+.container {
+    margin: 20px 80px;
+    padding: 20px;
+    border: 1px solid #000000;
+    border-radius: 10px;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+.field {
+    padding: 10px 0;
+}
+
+hr {
+    margin: 10px 0;
+}
